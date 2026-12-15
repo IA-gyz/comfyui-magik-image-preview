@@ -26,6 +26,6 @@ Image descriptors enter history synchronously in execution/batch order, independ
 
 ## Validation
 
-Python compilation and JavaScript syntax checks passed. Four backend tests cover ordered batches and metadata, empty batches, grayscale/RGB/RGBA and nonfinite values, disabled metadata and invalid channel counts. Tests use a NumPy tensor adapter because Torch and ComfyUI are not installed in the build environment. Full integration, DOM layout and frontend-version compatibility require testing in ComfyUI.
+Python compilation and JavaScript syntax checks passed. The backend suite `tests/test_backend.py` (stdlib unittest; run from the workspace root with `.dev-comfyui/dev-venv/bin/python comfyui-magik-image-preview/tests/test_backend.py`) covers registration and schema, ordered batches and PNG metadata, empty batches, grayscale/RGB/RGBA and nonfinite values, disabled metadata and invalid channel counts, and the delete endpoint (valid/missing/rejected names including traversal attempts, malformed bodies, OS errors). ComfyUI core modules are stubbed and batch inputs use a NumPy tensor adapter, so Torch and a running ComfyUI are not required. Full integration, DOM layout and frontend-version compatibility require testing in ComfyUI.
 
 The implementation uses the classic custom-node API and ComfyUI's `addDOMWidget` frontend facility.
